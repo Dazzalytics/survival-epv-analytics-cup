@@ -1,10 +1,11 @@
-# Beyond the Look: How Defensive Schemes Shape Possession Value [YouTube Presentation](https://www.youtube.com/watch?v=d_y8eWjEBs0)
+# Beyond the Look: How Defensive Schemes Shape Possession Value
 
 **SkillCorner x PySport Analytics Cup 2.0**
 
 ## Question
 
 Shot quality tells you how good a look was, regardless of who shoots. By design, it can't price the shots a defense takes away or how a defense changes finishing. That's what we set out to evaluate using a survival-EPV model.
+[YouTube Presentation](https://www.youtube.com/watch?v=d_y8eWjEBs0)
 
 ## The model: Survival EPV
 
