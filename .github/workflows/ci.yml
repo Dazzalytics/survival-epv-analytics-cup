@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the whole pipeline (about 40 min)"
+        type: boolean
+        default: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: Full pipeline
+        if: ${{ inputs.full }}
+        run: |
+          python run_all.py
+          python -m pytest -q tests
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.full }}
+        with:
+          name: results
+          path: |
+            outputs/results.json
+            outputs/table1.md
+            outputs/figures/readme_fig1_closeouts.png
