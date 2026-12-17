@@ -1,94 +1,100 @@
-# What Shot Quality Can't See: How Defenses Win Before and After the Look
+# Beyond the Look: How Defensive Schemes Shape Possession Value
 
-*Analytics Cup 2.0. Liga ACB 2025-26: 10 tracked games plus 293-game season aggregates; no outside data.*
+**SkillCorner x PySport Analytics Cup 2.0**
 
-## The question
+## Question
 
-SkillCorner's shotQuality rates how good a look is for an average shooter. By design, it cannot say whether the shot happens or how well it is finished. We built a model that prices every moment of a possession and ask what defensive choices are worth beyond the look.
+Shot quality tells you how good a look was, regardless of who shoots. By design, it can't price the shots a defense takes away or how a defense changes finishing. That's what we set out to evaluate using a survival-EPV model.
 
 ## The model: Survival EPV
 
-For every tracked frame (5 per second) with state $s_t$, Survival EPV estimates the expected points of the chance and the risk of each way it can end in the next second. The value target removes outcome noise: a shot is worth its expected points, not whether it went in.
+At every tracked frame (5 per second), with state $s_t$, Survival EPV estimates the chance's expected points and the next-second risk of each way it can end. The state $s_t$ holds 97 features known at time $t$: game context (clocks, score margin, how the chance started); the ball handler's position, speed and nearest defenders; rim protection; each teammate's passing lane and spacing; ball pressure; and what has happened so far in the chance (current action, last pick's coverage, passes). Shots count at expected, not actual, points, which removes outcome noise.
 
-$$\text{EPV}(s_t)=\mathbb{E}\left[v \mid s_t\right],\qquad v=\begin{cases}x\,k+(1-x)\,p_{\text{or}}\,V_{\text{put}} & \text{shot}\\ 0 & \text{turnover}\\ V_{\text{FT}}\ \text{or}\ V(\text{next chance}) & \text{foul, offense keeps the ball}\end{cases}$$
+```math
+\text{EPV}(s_t)=\mathbb{E}\left[v \mid s_t\right],\qquad
+v=\begin{cases}
+x\,k+(1-x)\,p_{\text{or}}\,V_{\text{put}} & \text{shot}\\
+0 & \text{turnover}\\
+V_{\text{FT}}\ \text{or}\ V(\text{next chance}) & \text{foul, offense keeps the ball}
+\end{cases}
+```
 
-Here $x$ is SkillCorner's make probability, $k$ the shot's points, $p_{\text{or}}$ the offensive-rebound probability from player positions at release, and $V_{\text{put}}$ the value of a putback chance. A hazard model gives the next-second risks:
+Here, $x$ is the shot make probability, whose value is SkillCorner's shot quality; $k$ is the shot's points, $p_{\text{or}}$ is the offensive-rebound probability, and $V_{\text{put}}$ is the value of a putback chance. A hazard model gives the next-second risks:
 
-$$h_e(s_t)=P(\text{event } e \text{ within } 1\text{ s}\mid s_t),\qquad e\in\{\text{shot},\ \text{turnover},\ \text{foul}\}$$
+```math
+h_e(s_t)=P(\text{event } e \text{ within } 1\text{ s}\mid s_t),\qquad e\in\{\text{shot},\ \text{turnover},\ \text{foul}\}
+```
 
-and the two must agree, which we check on held-out games (correlation 0.82):
+and the two must agree (held-out correlation 0.82):
 
-$$\text{EPV}(t)\approx h_{\text{shot}}\,V_{\text{shot}}(t)+h_{\text{foul}}\,V_{\text{foul}}+h_{\text{none}}\,\text{EPV}(t+1\,\text{s})$$
+```math
+\text{EPV}(t)\approx h_{\text{shot}}\,V_{\text{shot}}(t)+h_{\text{foul}}\,V_{\text{foul}}+h_{\text{none}}\,\text{EPV}(t+1\,\text{s})
+```
 
-All models are gradient-boosted trees on tracking and event state, trained leaving one game out, so every number comes from games the model never saw. Next-second log-loss is 39% below base rates. An action's value is the change in EPV it causes; for a closeout, $\Delta\text{EPV}=\text{EPV}(t_{\text{catch}}+2\,\text{s})-\text{EPV}(t_{\text{catch}}-0.4\,\text{s})$.
+All models are gradient-boosted trees trained leaving one game out, so every model number comes from games the model never saw. Next-second log-loss is 39% below base rates. An action's value is the change in EPV it causes; for a closeout, $\Delta\text{EPV}=\text{EPV}(t_{\text{catch}}+2\,\text{s})-\text{EPV}(t_{\text{catch}}-0.4\,\text{s})$.
 
 ## 1. Closeouts: every foot past 9 counts, and so does the approach
 
 ![Figure 1. Closeout value by distance at the catch](docs/figure1_closeouts.png)
 
-*Figure 1. Change in the offense's EPV by defender distance at the catch: all closeouts, and slow vs hard approaches.*
+*Figure 1. Closeout value by defender distance at the catch: all closeouts, slow and hard approaches.*
 
 Across 563 closeouts (Figure 1):
-- Each foot between the defender and the catcher when the ball arrives is worth **+4.1 points per 100 closeouts** to the offense.
-- The **break-even is 9.0 ft**; it moves by less than 0.2 ft when any game is left out.
+- Each foot of distance at the catch is worth **+4.1 points per 100 closeouts**.
+- The **break-even is 9.0 ft**.
+- Arriving from **12 ft or more** instead of within 9 ft costs the defense **30 points per 100 closeouts** \[24, 36\].
 
-Speed is the second lever: in Figure 1 the slow line sits above the hard one. We matched 128 hard and slow closeouts within 1 ft of each other (the middle half sit between 10 and 13 ft), on the same spot and shot clock:
+Speed is the second lever. Matching 128 hard and slow closeouts at the same distance, spot and shot clock:
 - Hard approaches cut shots from 60% to 37% and raise drives from 13% to 29%.
-- Coaches know a hard closeout trades the shot for the drive. Our model prices the trade: drives are worth less than the shots they replace, so a hard closeout **lowers EPV by 0.08** \[0.03, 0.13\], about 2 feet of distance.
-- A drifting defender has to be within about 7.5 ft to break even, against about 9 ft for one closing hard.
+- Drives are worth less than the shots they replace, so a hard closeout **lowers EPV by 0.08** \[0.03, 0.13\], worth about 2 feet of distance.
+- A slow closeout breaks even only within 7.5 ft, against 9 ft for a hard one.
 
-It does not depend on our model: re-scored with SkillCorner's shot-quality points, each foot is worth +5.0 per 100 and hard closeouts still win.
+Using SkillCorner's shot-quality points instead of our model, each foot is worth +5.0 per 100 and hard closeouts still win.
 
 **Coaching insight:** be within 9 feet when the ball arrives, and close out hard.
 
 ## 2. Switches: the same look, worse finishing
 
-In the 10 games, shot quality after a switch matches going over (41.1% vs 41.9%), but shooters convert 7.5 points further below it.
+In the 10 games, a switch doesn't give up worse looks: shot quality after a switched pick matches going over (41.1% vs 41.9%). Finishing changes: shooters make 5.4 points below shot quality after a switch and 2.1 above it after over, a 7.5-point gap that survives adjusting for shooter skill.
 
-The 293-game season confirms it. For the same handler facing both coverages (about 22,000 picks):
+Ten games can't settle this (the interval includes zero), so we compared each handler with himself against both coverages across the 293-game season (about 22,000 picks, Figure 2):
 - he makes **6.6 percentage points fewer** of his shots against a switch \[−10.0, −3.5\];
-- he still makes 4.9 fewer at his own two-point and three-point shot mix.
+- part of that is shot mix (against a switch, 17 points more of his shots are threes), but at his own two- and three-point mix he still makes **4.9 fewer** \[−8.2, −1.6\].
 
-In the tracked games the drop concentrates in the handler finishing inside the arc; a bigger contester explains little of it.
+![Figure 2. Same handler, switch minus over](docs/figure2_switch_finishing.png)
 
-**Coaching insight:** switching does not give up worse looks; it lowers how well the handler finishes, which shot quality misses.
+*Figure 2. Same handler's shooting, switch minus over (season, 95% intervals).*
+
+In the tracked games the drop sits in the handler's own shots inside the arc, not in who contests. Pricing this finishing effect moves a switch from about even (−1.7 EPV per 100 picks) to −5.9 \[−13.1, +1.2\].
+
+**Coaching insight:** a switch doesn't give up worse looks, but it lowers how well the handler finishes.
 
 ## 3. The offense's counter: attack the switch, don't hunt it
 
-After a switch, a post-up or isolation follows on **29% of picks, against 11% after over**: +16.3 points \[9.0, 24.4\] after weighting for defense, spot, clock and roles, and p = 0.0005 in a label-shuffle test.
-
-The EPV path from the screen shows what the extra time buys:
+After a switch, a post-up or isolation follows on **29% of picks, against 11% after over** (+16.3 points after weighting for defense, spot, clock and roles). The EPV path from the screen favours attacking:
 - **Attacking within 3 s** gains +0.05 points by 3 s.
-- **Hunting** takes 6.5 s to a decision and only holds value; after over, hunting loses value.
-- **Switches push the shot later:** 0.8 s more from the pick to the shot \[0.3, 1.3\].
+- **Hunting** takes 6.5 s to a decision and only holds value.
+- **The window closes:** on a quarter of switches the defense undoes the mismatch, typically about 4 s after the screen.
 
-**Coaching insight:** the switch makes the offense spend time. Spend it attacking, not hunting.
+**Coaching insight:** attack the switch in the first 3 seconds, before the defense recovers.
 
-## What each choice is worth
+## Implications
 
-*Table 1. EPV points to the offense per 100 events (positive favours the offense), with supporting evidence from outside the model.*
+Closeouts are where defenses win or lose the most points per play; coverage choices like switching are smaller per play but add up over a season. For coaches: get within 9 feet, close out hard, and know that a switch costs the handler at the rim. One command turns SkillCorner tracking into frame-level EPV; as a Python package, it could let analysts price any defensive action.
 
-| Defensive choice | EPV per 100 \[95% CI\] | Evidence |
-| --- | --- | --- |
-| Closeout from 12+ ft instead of within 9 ft | **+29.7** \[23.8, 36.1\] | Season, same shooter: tight vs open contest −17.5 FG pts |
-| Slow instead of hard closeout, same distance | **+8.0** \[3.3, 13.2\] | Shots 60% → 37%, drives 13% → 29%; shuffle p = 0.007 |
-| Each foot of distance past 9 ft | **+4.1** \[3.4, 5.0\] | Break-even 9.0 ft whichever game is left out |
-| Switch instead of over (finish-aware) | −5.9 \[−13.1, +1.2\] | Season, same handler: −6.6 FG pts \[−10.0, −3.5\] |
-| Hunting instead of attacking a switch | −5.5 \[−22.8, +11.3\] | Hunting rises from 11% to 29% after a switch |
+## Robustness
 
-Closeouts are where the points are; coverage effects are small in 10 games but show at season scale.
+- **No single game drives a result:** leaving out any game keeps the break-even within 8.9–9.1 ft and the hunting gap within 17–21 points.
+- **Not chance:** within-game label shuffles produce gaps as large as ours in only 0.7% (hard closeouts) and 0.05% (hunting).
+- **Window doesn't matter:** closeout results hold from 1 s after the catch to the chance's end.
+- **Multiple testing:** 20 of 32 claims survive a Benjamini–Hochberg correction, including every closeout result.
+- **Caveat:** defenses choose their coverage, so matching and weighting reduce selection bias, not remove it; with ten tracked games, switch effects rest on the season data.
 
-## How robust it is
+## Reproducibility
 
-No headline depends on one game; the closeout and hunting results hold in every half-split. The hard-closeout gap holds at 1 s, 3 s or end-of-chance windows and grows when re-matched for defensive rotation. 20 of the 32 claims behind this story survive a Benjamini–Hochberg correction, including every closeout result.
+**Data:** Liga ACB 2025-26 from SkillCorner's [opendata-basketball](https://github.com/SkillCorner/opendata-basketball): 10 tracked games plus 293-game season aggregates; no outside data. Read into memory at a pinned commit, never saved to disk.
 
-## Limitations
-
-Ten tracked games (1–2 per team); coverage is chosen, so matching and weighting reduce bias without removing it; the season files hold direct picks and the handler's own outcomes only; shotQuality's blind spots are ours too. We left out player credit because 10-game values do not replicate across the season.
-
-## Reproduce
-
-Python 3.11+ and about 4 GB of memory, in a clean environment:
+**Run** (Python 3.11+, about 4 GB of memory, in a clean environment):
 
 ```bash
 git clone https://github.com/Dazzalytics/survival-epv-analytics-cup.git
@@ -100,6 +106,6 @@ python run_all.py                # about 45 minutes on 2 CPU cores
 python -m pytest -q tests        # data, leakage and README-number checks
 ```
 
-Data stream from SkillCorner's [opendata-basketball](https://github.com/SkillCorner/opendata-basketball) repository into memory at a pinned commit; nothing is saved to disk. Results go to `outputs/`: `results.json` (every number above), Table 1, Figure 1, and a local page replaying eight key plays.
+`run_all.py` rebuilds every number and figure into `outputs/`, plus a page replaying eight key plays; a full rerun on GitHub reproduced every headline number. All figures and validation results: [`docs/outputs/`](docs/outputs/README.md).
 
-All code is our own, written for the Cup, on open-source libraries only. MIT licence.
+All code is our own, on open-source libraries only. MIT licence.
