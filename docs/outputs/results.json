@@ -1,0 +1,140 @@
+{
+ "model": {
+  "hazard_logloss_skill_vs_base_rates": 0.392302661091248,
+  "bellman_corr": 0.8217663983115664
+ },
+ "closeouts": {
+  "n": 563,
+  "value_per_ft_per100": 4.118755134144467,
+  "break_even_ft": 9.003804893371056,
+  "break_even_range_leave_one_game_out": [
+   8.908134883748513,
+   9.092471104140001
+  ],
+  "per_sd_distance": [
+   0.11832248341097036,
+   0.09961149095204017,
+   0.1386607678734977
+  ],
+  "per_sd_approach_speed": [
+   -0.0331,
+   -0.052,
+   -0.0148
+  ],
+  "hard_minus_slow_matched": [
+   -0.0799,
+   -0.1318,
+   -0.0331
+  ],
+  "matched_pairs": 128,
+  "shot_rate_slow_hard": [
+   60.2,
+   36.7
+  ],
+  "drive_rate_slow_hard": [
+   13.3,
+   28.9
+  ],
+  "break_even_slow_hard": [
+   7.485790516579288,
+   9.186747329912883
+  ],
+  "shuffle_p_matched": 0.007481296758104738,
+  "split_half_both_agree_pct": 98.4
+ },
+ "switches": {
+  "shot_quality_switch_over": [
+   41.082025459834504,
+   41.9209777167017
+  ],
+  "season_same_handler_fg_pp": [
+   -6.6436969440326274,
+   -9.983341593581734,
+   -3.4909690786752567,
+   66
+  ],
+  "season_same_handler_fg_own_mix_pp": -4.885228755093336,
+  "hunting_switch_minus_over_pp": 18.800029240834828,
+  "hunting_weighted_pp": [
+   16.328629671333335,
+   8.99432347198585,
+   24.394584949125424
+  ],
+  "hunting_shuffle_p": 0.0004997501249375312,
+  "epv_gain_by_3s_attack": 0.0482,
+  "pick_to_shot_extra_seconds": [
+   0.7688,
+   0.2595,
+   1.2937
+  ]
+ },
+ "multiple_testing": {
+  "n_tests": 32,
+  "n_survive": 20
+ },
+ "cost_table": {
+  "Switch vs over (look value)": {
+   "item": "Switch vs over (look value)",
+   "value": -1.7,
+   "lo": -9.2,
+   "hi": 5.5,
+   "unit": "per 100 picks"
+  },
+  "Switch vs over (finish-aware)": {
+   "item": "Switch vs over (finish-aware)",
+   "value": -5.9,
+   "lo": -13.1,
+   "hi": 1.2,
+   "unit": "per 100 picks"
+  },
+  "Under vs over": {
+   "item": "Under vs over",
+   "value": 3.2,
+   "lo": -3.1,
+   "hi": 9.6,
+   "unit": "per 100 picks"
+  },
+  "Hunt vs attack, after a switch": {
+   "item": "Hunt vs attack, after a switch",
+   "value": -5.5,
+   "lo": -22.8,
+   "hi": 11.3,
+   "unit": "per 100 switches"
+  },
+  "Drop vs show, shooting screener (10 games)": {
+   "item": "Drop vs show, shooting screener (10 games)",
+   "value": 7.0,
+   "lo": -5.6,
+   "hi": 19.9,
+   "unit": "per 100 picks"
+  },
+  "Drop vs show, non-shooting screener (10 games)": {
+   "item": "Drop vs show, non-shooting screener (10 games)",
+   "value": -5.0,
+   "lo": -13.0,
+   "hi": 3.2,
+   "unit": "per 100 picks"
+  },
+  "Closeout arriving 12+ ft vs within 9 ft": {
+   "item": "Closeout arriving 12+ ft vs within 9 ft",
+   "value": 29.7,
+   "lo": 23.8,
+   "hi": 36.1,
+   "unit": "per 100 closeouts"
+  },
+  "Each foot of closeout distance (6-18 ft)": {
+   "item": "Each foot of closeout distance (6-18 ft)",
+   "value": 4.2,
+   "lo": null,
+   "hi": null,
+   "unit": "per 100 closeouts"
+  },
+  "Slow vs hard closeout, same distance": {
+   "item": "Slow vs hard closeout, same distance",
+   "value": 8.0,
+   "lo": 3.3,
+   "hi": 13.2,
+   "unit": "per 100 closeouts"
+  }
+ }
+}
