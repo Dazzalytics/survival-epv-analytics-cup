@@ -1,4 +1,4 @@
-# Beyond the Look: How Defensive Schemes Shape Possession Value
+# Beyond the Look: How Defensive Schemes Shape Possession Value [YouTube Presentation](https://www.youtube.com/watch?v=d_y8eWjEBs0)
 
 **SkillCorner x PySport Analytics Cup 2.0**
 
@@ -108,4 +108,4 @@ python -m pytest -q tests        # data, leakage and README-number checks
 
 `run_all.py` rebuilds every number and figure into `outputs/`, plus a page replaying eight key plays; a full rerun on GitHub reproduced every headline number. All figures and validation results: [`docs/outputs/`](docs/outputs/README.md).
 
-All code is our own, on open-source libraries only. MIT licence.
+All code is built on open-source libraries only. MIT licence.
