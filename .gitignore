@@ -1,7 +1,7 @@
 # everything the pipeline writes (models, predictions, figures, the plays page with tracking coordinates)
-outputs/
+/outputs/
 # never commit SkillCorner data
-data/
+/data/
 *.jsonl.gz
 __pycache__/
 *.pyc
