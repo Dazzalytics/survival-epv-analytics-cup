@@ -90,6 +90,7 @@ def test_event_counts_are_causal(S, E):
 
 def test_features_invariant_to_future_events(monkeypatch):
     """Removing all action/touch/matchup events after a cutoff must not change features of earlier frames."""
+    if not os.path.exists(f"{C.CACHE_DIR}/catch_thetas_logo.json"): pytest.skip("run `python run_all.py` first")
     gid = 188630
     base, _, _ = st.build_game_states(gid, with_options=False)
     cutoff = int(base.frame.quantile(0.5))
