@@ -1,0 +1,569 @@
+{
+ "leave_one_game_out": {
+  "full": {
+   "hunting": 18.800029240834828,
+   "slope": 4.118755134144467,
+   "break_even": 9.003804893371056,
+   "switch_gap": -7.508064710839433
+  },
+  "rows": [
+   {
+    "game": 114086,
+    "hunting": 18.227,
+    "slope": 3.96,
+    "break_even": 8.974,
+    "switch_gap": -5.587,
+    "n_switch_picks": 19
+   },
+   {
+    "game": 114099,
+    "hunting": 19.478,
+    "slope": 3.885,
+    "break_even": 8.908,
+    "switch_gap": -6.291,
+    "n_switch_picks": 22
+   },
+   {
+    "game": 114169,
+    "hunting": 21.048,
+    "slope": 4.121,
+    "break_even": 9.056,
+    "switch_gap": -11.508,
+    "n_switch_picks": 38
+   },
+   {
+    "game": 114234,
+    "hunting": 18.706,
+    "slope": 4.155,
+    "break_even": 8.923,
+    "switch_gap": -6.75,
+    "n_switch_picks": 11
+   },
+   {
+    "game": 114243,
+    "hunting": 19.409,
+    "slope": 4.25,
+    "break_even": 9.084,
+    "switch_gap": -8.129,
+    "n_switch_picks": 17
+   },
+   {
+    "game": 178442,
+    "hunting": 19.165,
+    "slope": 4.146,
+    "break_even": 9.076,
+    "switch_gap": -4.397,
+    "n_switch_picks": 19
+   },
+   {
+    "game": 179612,
+    "hunting": 18.805,
+    "slope": 4.445,
+    "break_even": 8.955,
+    "switch_gap": -8.142,
+    "n_switch_picks": 16
+   },
+   {
+    "game": 184439,
+    "hunting": 17.176,
+    "slope": 3.851,
+    "break_even": 8.916,
+    "switch_gap": -6.675,
+    "n_switch_picks": 20
+   },
+   {
+    "game": 188630,
+    "hunting": 16.982,
+    "slope": 4.229,
+    "break_even": 9.039,
+    "switch_gap": -10.134,
+    "n_switch_picks": 26
+   },
+   {
+    "game": 191313,
+    "hunting": 18.948,
+    "slope": 4.169,
+    "break_even": 9.092,
+    "switch_gap": -7.756,
+    "n_switch_picks": 30
+   }
+  ],
+  "range": {
+   "hunting": [
+    16.982306243272333,
+    21.047725577926922
+   ],
+   "slope": [
+    3.8509269999937876,
+    4.444866322437591
+   ],
+   "break_even": [
+    8.908134883748513,
+    9.092471104140001
+   ],
+   "switch_gap": [
+    -11.508318222830784,
+    -4.396593466583159
+   ]
+  }
+ },
+ "bh": {
+  "n_tests": 23,
+  "n_survive": 12,
+  "table": [
+   {
+    "section": "1.1",
+    "claim": "Under \u2212 over: rim share of outcome mix",
+    "est": -3.6,
+    "lo": -4.4,
+    "hi": -2.8,
+    "p": 0.0,
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Under \u2212 over: three-point share of outcome mix",
+    "est": 5.0,
+    "lo": 3.9,
+    "hi": 6.2,
+    "p": 0.0,
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout: distance per SD",
+    "est": 0.1183,
+    "lo": 0.0996,
+    "hi": 0.1387,
+    "p": 0.0,
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout rule: value per foot",
+    "est": 4.1188,
+    "lo": 3.3682,
+    "hi": 4.9457,
+    "p": 0.0,
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Hunting, weighted for team, spot, clock, roles",
+    "est": 16.3286,
+    "lo": 8.9943,
+    "hi": 24.3946,
+    "p": 0.0,
+    "q": 0.0001,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over FG%",
+    "est": -6.6437,
+    "lo": -9.9833,
+    "hi": -3.491,
+    "p": 0.0001,
+    "q": 0.0002,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout: approach speed per SD",
+    "est": -0.0338,
+    "lo": -0.0532,
+    "hi": -0.0167,
+    "p": 0.0003,
+    "q": 0.0008,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Season, same handler: under \u2212 over handler points per pick",
+    "est": 0.074,
+    "lo": 0.032,
+    "hi": 0.112,
+    "p": 0.0003,
+    "q": 0.0008,
+    "survives": true
+   },
+   {
+    "section": "1.6",
+    "claim": "Switch \u2212 over: post-up or isolation follows",
+    "est": 18.8,
+    "lo": 12.8185,
+    "hi": 25.3609,
+    "p": 0.0005,
+    "q": 0.0013,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Season, same handler: switch \u2212 over points incl. assists",
+    "est": -0.1,
+    "lo": -0.166,
+    "hi": -0.033,
+    "p": 0.0032,
+    "q": 0.0068,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over FG% at own mix",
+    "est": -4.8852,
+    "lo": -8.1523,
+    "hi": -1.65,
+    "p": 0.0032,
+    "q": 0.0068,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Switch \u2212 over: rim share of outcome mix",
+    "est": -2.1,
+    "lo": -3.5,
+    "hi": -0.3,
+    "p": 0.0101,
+    "q": 0.0194,
+    "survives": true
+   },
+   {
+    "section": "1.5",
+    "claim": "Switch \u2212 over: closest defender is a big",
+    "est": 9.6566,
+    "lo": -0.1648,
+    "hi": 19.4245,
+    "p": 0.0533,
+    "q": 0.0943,
+    "survives": false
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over 2-pt FG%",
+    "est": -5.9074,
+    "lo": -12.3679,
+    "hi": 0.259,
+    "p": 0.0667,
+    "q": 0.1095,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finish-aware value: switch \u2212 over",
+    "est": -0.0587,
+    "lo": -0.1313,
+    "hi": 0.0117,
+    "p": 0.1077,
+    "q": 0.1651,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finishing: big contesting a jumper",
+    "est": -4.2179,
+    "lo": -9.562,
+    "hi": 0.9883,
+    "p": 0.1171,
+    "q": 0.1683,
+    "survives": false
+   },
+   {
+    "section": "1.2",
+    "claim": "10 games: switch \u2212 over FG \u2212 shot quality",
+    "est": -7.4369,
+    "lo": -16.1943,
+    "hi": 2.037,
+    "p": 0.1284,
+    "q": 0.1738,
+    "survives": false
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: under \u2212 over FG% at own mix",
+    "est": 2.499,
+    "lo": -0.9799,
+    "hi": 5.6372,
+    "p": 0.1388,
+    "q": 0.1773,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finishing: switch term",
+    "est": -3.4451,
+    "lo": -8.5475,
+    "hi": 2.9175,
+    "p": 0.2388,
+    "q": 0.2891,
+    "survives": false
+   },
+   {
+    "section": "1.5",
+    "claim": "Switch \u2212 over: heavy contest",
+    "est": 3.6676,
+    "lo": -6.5385,
+    "hi": 14.2582,
+    "p": 0.4894,
+    "q": 0.5596,
+    "survives": false
+   },
+   {
+    "section": "1.8",
+    "claim": "Attack within 3 s \u2212 hunt: chance value",
+    "est": 0.0553,
+    "lo": -0.1091,
+    "hi": 0.2206,
+    "p": 0.5109,
+    "q": 0.5596,
+    "survives": false
+   },
+   {
+    "section": "1.2",
+    "claim": "10 games: switch \u2212 over shot quality allowed",
+    "est": -0.839,
+    "lo": -4.13,
+    "hi": 2.6985,
+    "p": 0.6301,
+    "q": 0.6479,
+    "survives": false
+   },
+   {
+    "section": "1.6",
+    "claim": "Switch \u2212 over: chance value",
+    "est": -0.0174,
+    "lo": -0.0926,
+    "hi": 0.0572,
+    "p": 0.6479,
+    "q": 0.6479,
+    "survives": false
+   }
+  ]
+ },
+ "team_effect": {
+  "team_games": 20,
+  "corr_switch_rate_vs_nonswitch_gap": [
+   0.0015037593984962405,
+   -0.44861197906862926,
+   0.444127384312446,
+   0.9949797739432688
+  ],
+  "within_team_switch_minus_nonswitch": [
+   -7.5079734276827095,
+   -18.92603485595155,
+   3.8569278759280645,
+   16
+  ],
+  "fixed_effects_switch_gap": [
+   -7.909790947349432,
+   -16.374787826567953,
+   0.8934167014818498
+  ],
+  "raw_switch_minus_nonswitch": -5.8428552778013625,
+  "table": [
+   {
+    "gid": 114086,
+    "team": 1326,
+    "switch_rate": 0.179,
+    "picks": 78,
+    "gap_nonswitch": 6.059,
+    "n_nonswitch": 51,
+    "gap_switch": -9.331,
+    "n_switch": 8
+   },
+   {
+    "gid": 114086,
+    "team": 1328,
+    "switch_rate": 0.075,
+    "picks": 67,
+    "gap_nonswitch": 7.741,
+    "n_nonswitch": 57,
+    "gap_switch": -37.865,
+    "n_switch": 3
+   },
+   {
+    "gid": 114099,
+    "team": 1315,
+    "switch_rate": 0.038,
+    "picks": 52,
+    "gap_nonswitch": -14.456,
+    "n_nonswitch": 72,
+    "gap_switch": NaN,
+    "n_switch": 0
+   },
+   {
+    "gid": 114099,
+    "team": 1316,
+    "switch_rate": 0.23,
+    "picks": 87,
+    "gap_nonswitch": 2.967,
+    "n_nonswitch": 50,
+    "gap_switch": -16.103,
+    "n_switch": 14
+   },
+   {
+    "gid": 114169,
+    "team": 1334,
+    "switch_rate": 0.313,
+    "picks": 83,
+    "gap_nonswitch": -8.762,
+    "n_nonswitch": 61,
+    "gap_switch": 26.247,
+    "n_switch": 9
+   },
+   {
+    "gid": 114169,
+    "team": 1336,
+    "switch_rate": 0.13,
+    "picks": 92,
+    "gap_nonswitch": -8.779,
+    "n_nonswitch": 60,
+    "gap_switch": -11.101,
+    "n_switch": 4
+   },
+   {
+    "gid": 114234,
+    "team": 1322,
+    "switch_rate": 0.032,
+    "picks": 62,
+    "gap_nonswitch": 0.343,
+    "n_nonswitch": 56,
+    "gap_switch": -40.213,
+    "n_switch": 1
+   },
+   {
+    "gid": 114234,
+    "team": 1331,
+    "switch_rate": 0.112,
+    "picks": 80,
+    "gap_nonswitch": 2.946,
+    "n_nonswitch": 59,
+    "gap_switch": -21.793,
+    "n_switch": 4
+   },
+   {
+    "gid": 114243,
+    "team": 1319,
+    "switch_rate": 0.153,
+    "picks": 59,
+    "gap_nonswitch": -4.294,
+    "n_nonswitch": 62,
+    "gap_switch": 12.666,
+    "n_switch": 4
+   },
+   {
+    "gid": 114243,
+    "team": 1330,
+    "switch_rate": 0.105,
+    "picks": 76,
+    "gap_nonswitch": -7.167,
+    "n_nonswitch": 71,
+    "gap_switch": -29.938,
+    "n_switch": 2
+   },
+   {
+    "gid": 178442,
+    "team": 1332,
+    "switch_rate": 0.133,
+    "picks": 83,
+    "gap_nonswitch": 8.753,
+    "n_nonswitch": 61,
+    "gap_switch": -38.569,
+    "n_switch": 7
+   },
+   {
+    "gid": 178442,
+    "team": 1335,
+    "switch_rate": 0.098,
+    "picks": 82,
+    "gap_nonswitch": 7.635,
+    "n_nonswitch": 69,
+    "gap_switch": -22.213,
+    "n_switch": 4
+   },
+   {
+    "gid": 179612,
+    "team": 1325,
+    "switch_rate": 0.014,
+    "picks": 74,
+    "gap_nonswitch": 5.101,
+    "n_nonswitch": 63,
+    "gap_switch": 26.91,
+    "n_switch": 1
+   },
+   {
+    "gid": 179612,
+    "team": 1339,
+    "switch_rate": 0.19,
+    "picks": 79,
+    "gap_nonswitch": -3.171,
+    "n_nonswitch": 60,
+    "gap_switch": -0.383,
+    "n_switch": 6
+   },
+   {
+    "gid": 184439,
+    "team": 1333,
+    "switch_rate": 0.101,
+    "picks": 69,
+    "gap_nonswitch": -3.683,
+    "n_nonswitch": 64,
+    "gap_switch": -38.841,
+    "n_switch": 3
+   },
+   {
+    "gid": 184439,
+    "team": 1338,
+    "switch_rate": 0.12,
+    "picks": 108,
+    "gap_nonswitch": 7.025,
+    "n_nonswitch": 53,
+    "gap_switch": 9.495,
+    "n_switch": 6
+   },
+   {
+    "gid": 188630,
+    "team": 1328,
+    "switch_rate": 0.153,
+    "picks": 72,
+    "gap_nonswitch": 9.492,
+    "n_nonswitch": 52,
+    "gap_switch": 5.967,
+    "n_switch": 7
+   },
+   {
+    "gid": 188630,
+    "team": 1340,
+    "switch_rate": 0.217,
+    "picks": 69,
+    "gap_nonswitch": -1.571,
+    "n_nonswitch": 46,
+    "gap_switch": 16.83,
+    "n_switch": 7
+   },
+   {
+    "gid": 191313,
+    "team": 1322,
+    "switch_rate": 0.181,
+    "picks": 72,
+    "gap_nonswitch": 11.139,
+    "n_nonswitch": 50,
+    "gap_switch": -12.989,
+    "n_switch": 11
+   },
+   {
+    "gid": 191313,
+    "team": 1331,
+    "switch_rate": 0.224,
+    "picks": 76,
+    "gap_nonswitch": 0.648,
+    "n_nonswitch": 55,
+    "gap_switch": 12.214,
+    "n_switch": 11
+   }
+  ]
+ }
+}

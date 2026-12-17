@@ -1,0 +1,687 @@
+{
+ "default_window_check": 0.3710999999999999,
+ "matched_full": {
+  "n": 128,
+  "d_epv": [
+   -0.0799,
+   -0.1304,
+   -0.036,
+   128
+  ],
+  "shot": [
+   -23.4375,
+   -33.5938,
+   -13.2812,
+   128
+  ],
+  "drive": [
+   15.625,
+   6.25,
+   25.7812,
+   128
+  ]
+ },
+ "shuffle_regression": {
+  "d_epv": {
+   "coef_per_sd": -0.0334,
+   "p": 0.0021995600879824036
+  },
+  "shot": {
+   "coef_per_sd": -8.4852,
+   "p": 0.0001999600079984003
+  },
+  "drive": {
+   "coef_per_sd": 5.286,
+   "p": 0.0023995200959808036
+  }
+ },
+ "shuffle_matched": {
+  "d_epv": {
+   "obs": -0.0799,
+   "p": 0.007481296758104738,
+   "null_95": [
+    -0.0574,
+    0.0515
+   ]
+  },
+  "shot": {
+   "obs": -23.4375,
+   "p": 0.0024937655860349127,
+   "null_95": [
+    -10.7933,
+    10.9509
+   ]
+  }
+ },
+ "split_half": {
+  "n_splits": 126,
+  "hard_minus_slow_epv": {
+   "both_halves_pct": 98.4,
+   "each_half_pct": 99.2,
+   "half_range": [
+    -0.152,
+    0.012
+   ]
+  },
+  "hard_minus_slow_shot": {
+   "both_halves_pct": 99.2,
+   "each_half_pct": 99.6,
+   "half_range": [
+    -36.207,
+    0.0
+   ]
+  },
+  "hard_minus_slow_drive": {
+   "both_halves_pct": 93.7,
+   "each_half_pct": 96.8,
+   "half_range": [
+    -6.818,
+    22.581
+   ]
+  },
+  "approach_coef": {
+   "both_halves_pct": 100.0,
+   "each_half_pct": 100.0,
+   "half_range": [
+    -0.055,
+    -0.009
+   ]
+  },
+  "slope_per_ft": {
+   "both_halves_pct": 100.0,
+   "each_half_pct": 100.0,
+   "half_range": [
+    2.982,
+    5.38
+   ]
+  },
+  "break_even_range": [
+   8.23,
+   9.5
+  ],
+  "pairs_per_half_median": 54.5
+ },
+ "window": {
+  "-0.4 s to +1 s": {
+   "per_ft_per100": [
+    3.75,
+    3.21,
+    4.33
+   ],
+   "break_even": 8.33,
+   "break_even_ci": [
+    7.76,
+    8.82
+   ],
+   "hard_minus_slow": [
+    -0.064,
+    -0.1042,
+    -0.0277,
+    128
+   ],
+   "approach_coef_per_sd": -0.0252
+  },
+  "-0.4 s to +2 s (default)": {
+   "per_ft_per100": [
+    4.12,
+    3.37,
+    4.96
+   ],
+   "break_even": 8.94,
+   "break_even_ci": [
+    8.22,
+    9.53
+   ],
+   "hard_minus_slow": [
+    -0.0847,
+    -0.1337,
+    -0.0376,
+    128
+   ],
+   "approach_coef_per_sd": -0.0354
+  },
+  "-0.4 s to +3 s": {
+   "per_ft_per100": [
+    4.12,
+    3.11,
+    5.19
+   ],
+   "break_even": 8.9,
+   "break_even_ci": [
+    7.78,
+    9.7
+   ],
+   "hard_minus_slow": [
+    -0.1121,
+    -0.1749,
+    -0.0532,
+    128
+   ],
+   "approach_coef_per_sd": -0.0343
+  },
+  "-0.4 s to end of chance": {
+   "per_ft_per100": [
+    4.3,
+    3.06,
+    5.47
+   ],
+   "break_even": 9.07,
+   "break_even_ci": [
+    7.88,
+    9.92
+   ],
+   "hard_minus_slow": [
+    -0.1547,
+    -0.2377,
+    -0.075,
+    128
+   ],
+   "approach_coef_per_sd": -0.0418
+  },
+  "catch to +2 s": {
+   "per_ft_per100": [
+    3.64,
+    2.87,
+    4.51
+   ],
+   "break_even": 8.63,
+   "break_even_ci": [
+    7.69,
+    9.3
+   ],
+   "hard_minus_slow": [
+    -0.0878,
+    -0.1408,
+    -0.0392,
+    128
+   ],
+   "approach_coef_per_sd": -0.0374
+  }
+ },
+ "confound": {
+  "shares_all": {
+   "kickout": 35.0,
+   "own_man": 72.6,
+   "after_pick": 51.4
+  },
+  "balance_in_matched_pairs": {
+   "kickout": {
+    "hard": 37.5,
+    "slow": 33.6
+   },
+   "own_man": {
+    "hard": 59.4,
+    "slow": 81.2
+   },
+   "after_pick": {
+    "hard": 56.2,
+    "slow": 51.6
+   },
+   "start_distance_ft": {
+    "hard": 16.4,
+    "slow": 12.2
+   },
+   "epv_before_catch": {
+    "hard": 1.094,
+    "slow": 1.094
+   }
+  },
+  "rematched_on_kickout_and_own_man": {
+   "n": 81,
+   "d_epv": [
+    -0.1018,
+    -0.1704,
+    -0.0379,
+    81
+   ],
+   "shot": [
+    -22.2222,
+    -37.037,
+    -7.4074,
+    81
+   ],
+   "drive": [
+    17.284,
+    4.9074,
+    29.6296,
+    81
+   ]
+  },
+  "rematched_plus_after_pick": {
+   "n": 69,
+   "d_epv": [
+    -0.1039,
+    -0.1743,
+    -0.0341,
+    69
+   ],
+   "shot": [
+    -27.5362,
+    -43.4783,
+    -11.5942,
+    69
+   ],
+   "drive": [
+    17.3913,
+    4.3478,
+    30.4348,
+    69
+   ]
+  },
+  "subgroups": {
+   "closer is the catcher's own man": {
+    "n_closeouts": 400,
+    "pairs": 85,
+    "d_epv": [
+     -0.0842,
+     -0.1543,
+     -0.019,
+     85
+    ],
+    "shot": [
+     -22.3529,
+     -34.1176,
+     -10.5882,
+     85
+    ],
+    "drive": [
+     16.4706,
+     3.5294,
+     29.4118,
+     85
+    ]
+   },
+   "closer is a rotating helper": {
+    "n_closeouts": 151,
+    "pairs": 24,
+    "d_epv": [
+     -0.0208,
+     -0.0947,
+     0.0544,
+     24
+    ],
+    "shot": [
+     -33.3333,
+     -58.3333,
+     -8.3333,
+     24
+    ],
+    "drive": [
+     8.3333,
+     -8.3333,
+     25.0,
+     24
+    ]
+   },
+   "perimeter swing (no drive or paint touch)": {
+    "n_closeouts": 358,
+    "pairs": 74,
+    "d_epv": [
+     -0.0738,
+     -0.147,
+     -0.0064,
+     74
+    ],
+    "shot": [
+     -20.2703,
+     -35.1351,
+     -5.4054,
+     74
+    ],
+    "drive": [
+     12.1622,
+     -1.3514,
+     25.6757,
+     74
+    ]
+   },
+   "kick-out after a drive or paint touch": {
+    "n_closeouts": 193,
+    "pairs": 38,
+    "d_epv": [
+     -0.0606,
+     -0.1418,
+     0.0201,
+     38
+    ],
+    "shot": [
+     -18.4211,
+     -42.1053,
+     7.8947,
+     38
+    ],
+    "drive": [
+     13.1579,
+     -2.6316,
+     28.9474,
+     38
+    ]
+   }
+  },
+  "regression_with_all_controls": {
+   "d_epv_per_sd_approach": [
+    -0.031,
+    -0.0528,
+    -0.012
+   ],
+   "shot_per_sd_approach": [
+    -8.7395,
+    -12.8925,
+    -4.6499
+   ],
+   "drive_per_sd_approach": [
+    5.9636,
+    2.7192,
+    9.1792
+   ]
+  }
+ },
+ "bh": {
+  "n_tests": 32,
+  "n_survive": 20,
+  "new_survive": [
+   "Hard \u2212 slow closeout, matched: \u0394EPV",
+   "Hard \u2212 slow closeout, matched: shot rate",
+   "Hard \u2212 slow closeout, matched: drive rate",
+   "Closeout from 12+ ft vs within 9 ft",
+   "Switch \u2212 over: handler's own shot, FG \u2212 shot quality",
+   "Switch \u2212 over: time from pick to shot",
+   "Season, same shooter: tight \u2212 open contest FG%",
+   "Season, same shooter: contested \u2212 uncontested 3-pt FG%"
+  ],
+  "new_fail": [
+   "Hunt \u2212 attack after a switch: chance value"
+  ],
+  "original_changed": [],
+  "table": [
+   {
+    "section": "1.1",
+    "claim": "Under \u2212 over: rim share of outcome mix",
+    "est": -3.6,
+    "p": 0.0,
+    "origin": "original 35",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Under \u2212 over: three-point share of outcome mix",
+    "est": 5.0,
+    "p": 0.0,
+    "origin": "original 35",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout: distance per SD",
+    "est": 0.1183,
+    "p": 0.0,
+    "origin": "original 35",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout rule: value per foot",
+    "est": 4.1188,
+    "p": 0.0,
+    "origin": "original 35",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Hunting, weighted for team, spot, clock, roles",
+    "est": 16.3286,
+    "p": 0.0,
+    "origin": "original 35",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.12",
+    "claim": "Closeout from 12+ ft vs within 9 ft",
+    "est": 0.297,
+    "p": 0.0,
+    "origin": "added 2026-12-01",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.12",
+    "claim": "Season, same shooter: tight \u2212 open contest FG%",
+    "est": -17.5,
+    "p": 0.0,
+    "origin": "added 2026-12-01",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.12",
+    "claim": "Season, same shooter: contested \u2212 uncontested 3-pt FG%",
+    "est": -4.9,
+    "p": 0.0,
+    "origin": "added 2026-12-01",
+    "q": 0.0,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over FG%",
+    "est": -6.6437,
+    "p": 0.0001,
+    "origin": "original 35",
+    "q": 0.0004,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Closeout: approach speed per SD",
+    "est": -0.0338,
+    "p": 0.0003,
+    "origin": "original 35",
+    "q": 0.0009,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Season, same handler: under \u2212 over handler points per pick",
+    "est": 0.074,
+    "p": 0.0003,
+    "origin": "original 35",
+    "q": 0.0009,
+    "survives": true
+   },
+   {
+    "section": "1.6",
+    "claim": "Switch \u2212 over: post-up or isolation follows",
+    "est": 18.8,
+    "p": 0.0005,
+    "origin": "original 35",
+    "q": 0.0013,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Hard \u2212 slow closeout, matched: drive rate",
+    "est": 15.625,
+    "p": 0.00171,
+    "origin": "added 2026-12-01",
+    "q": 0.0042,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Hard \u2212 slow closeout, matched: shot rate",
+    "est": -23.4375,
+    "p": 0.00249,
+    "origin": "added 2026-12-01",
+    "q": 0.0057,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Season, same handler: switch \u2212 over points incl. assists",
+    "est": -0.1,
+    "p": 0.0032,
+    "origin": "original 35",
+    "q": 0.0064,
+    "survives": true
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over FG% at own mix",
+    "est": -4.8852,
+    "p": 0.0032,
+    "origin": "original 35",
+    "q": 0.0064,
+    "survives": true
+   },
+   {
+    "section": "1.12",
+    "claim": "Switch \u2212 over: time from pick to shot",
+    "est": 0.7688,
+    "p": 0.00357,
+    "origin": "added 2026-12-01",
+    "q": 0.0067,
+    "survives": true
+   },
+   {
+    "section": "1.3",
+    "claim": "Hard \u2212 slow closeout, matched: \u0394EPV",
+    "est": -0.0799,
+    "p": 0.00748,
+    "origin": "added 2026-12-01",
+    "q": 0.0133,
+    "survives": true
+   },
+   {
+    "section": "1.1",
+    "claim": "Switch \u2212 over: rim share of outcome mix",
+    "est": -2.1,
+    "p": 0.0101,
+    "origin": "original 35",
+    "q": 0.017,
+    "survives": true
+   },
+   {
+    "section": "1.12",
+    "claim": "Switch \u2212 over: handler's own shot, FG \u2212 shot quality",
+    "est": -14.7793,
+    "p": 0.02937,
+    "origin": "added 2026-12-01",
+    "q": 0.047,
+    "survives": true
+   },
+   {
+    "section": "1.5",
+    "claim": "Switch \u2212 over: closest defender is a big",
+    "est": 9.6566,
+    "p": 0.0533,
+    "origin": "original 35",
+    "q": 0.0812,
+    "survives": false
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: switch \u2212 over 2-pt FG%",
+    "est": -5.9074,
+    "p": 0.0667,
+    "origin": "original 35",
+    "q": 0.097,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finish-aware value: switch \u2212 over",
+    "est": -0.0587,
+    "p": 0.1077,
+    "origin": "original 35",
+    "q": 0.1498,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finishing: big contesting a jumper",
+    "est": -4.2179,
+    "p": 0.1171,
+    "origin": "original 35",
+    "q": 0.1561,
+    "survives": false
+   },
+   {
+    "section": "1.2",
+    "claim": "10 games: switch \u2212 over FG \u2212 shot quality",
+    "est": -7.4369,
+    "p": 0.1284,
+    "origin": "original 35",
+    "q": 0.1644,
+    "survives": false
+   },
+   {
+    "section": "1.7",
+    "claim": "Season, same handler: under \u2212 over FG% at own mix",
+    "est": 2.499,
+    "p": 0.1388,
+    "origin": "original 35",
+    "q": 0.1708,
+    "survives": false
+   },
+   {
+    "section": "1.9",
+    "claim": "Finishing: switch term",
+    "est": -3.4451,
+    "p": 0.2388,
+    "origin": "original 35",
+    "q": 0.283,
+    "survives": false
+   },
+   {
+    "section": "1.5",
+    "claim": "Switch \u2212 over: heavy contest",
+    "est": 3.6676,
+    "p": 0.4894,
+    "origin": "original 35",
+    "q": 0.5593,
+    "survives": false
+   },
+   {
+    "section": "1.8",
+    "claim": "Attack within 3 s \u2212 hunt: chance value",
+    "est": 0.0553,
+    "p": 0.5109,
+    "origin": "original 35",
+    "q": 0.5618,
+    "survives": false
+   },
+   {
+    "section": "1.12",
+    "claim": "Hunt \u2212 attack after a switch: chance value",
+    "est": -0.0552,
+    "p": 0.52669,
+    "origin": "added 2026-12-01",
+    "q": 0.5618,
+    "survives": false
+   },
+   {
+    "section": "1.2",
+    "claim": "10 games: switch \u2212 over shot quality allowed",
+    "est": -0.839,
+    "p": 0.6301,
+    "origin": "original 35",
+    "q": 0.6479,
+    "survives": false
+   },
+   {
+    "section": "1.6",
+    "claim": "Switch \u2212 over: chance value",
+    "est": -0.0174,
+    "p": 0.6479,
+    "origin": "original 35",
+    "q": 0.6479,
+    "survives": false
+   }
+  ]
+ }
+}
