@@ -1,0 +1,67 @@
+<div class="wrap">
+  <div class="eyebrow">Liga ACB 2025–26 · SkillCorner tracking · Survival EPV, coverage edition</div>
+  <h1>Coverage Findings in Eight Plays</h1>
+  <div class="col">
+    <p class="lede">Our main results on ball-screen coverage and closeouts, each shown with real plays from the 10 tracked games: labelled key frames, then a viewer to replay the action with the model's expected points (EPV) underneath.</p>
+    <p class="muted">Boards follow coaching notation, with the hoop at the top. <b style="color:var(--off)">Filled circles</b> are the offense, <b style="color:var(--def)">outlined circles</b> the defense, numbers are jerseys. H = ball handler, S = screener, h = handler's defender, s = screener's defender. Arrows show where a player goes over the next second.</p>
+  </div>
+  <nav class="toc" aria-label="Findings">
+    <a href="#f0">0 · Same distance, different approach</a><a href="#f1">1 · Switches lower finishing</a><a href="#f2">2 · Hunting the mismatch</a><a href="#f3">3 · Attack the switch</a><a href="#f4">4 · The 9 ft closeout rule</a><a href="#f5">5 · Under gives up threes</a>
+  </nav>
+
+  <div class="tiles" aria-label="Headline numbers">
+    <div class="tile"><div class="big num" style="color:var(--key)">−6.6 pts</div><div class="lab">Same handler's FG% against a switch vs over, 293-game season</div></div>
+    <div class="tile"><div class="big num" style="color:var(--key)">11% → 29%</div><div class="lab">Picks followed by a post-up or isolation, over vs switch</div></div>
+    <div class="tile"><div class="big num" style="color:var(--def)">9 ft</div><div class="lab">Closeout break-even: defender distance when the ball is caught</div></div>
+    <div class="tile"><div class="big num" style="color:var(--off)">+5.0 pts</div><div class="lab">Three-point share of the shot mix when the defender goes under</div></div>
+  </div>
+
+  <!-- F0 -->
+  <h2 id="f0">0. Same distance, two different closeouts</h2>
+  <div class="col">
+    <p><span class="pill ok">Strong</span> Two corner catches with the defender the same distance away (within 0.2 ft). One defender drifts, the other sprints. Across <b>128 matched pairs</b> like these (same distance, spot and shot clock), slow closeouts end in a shot <b>60%</b> of the time and hard ones <b>37%</b>, with drives rising from 13% to 29%. Drives are worth less than the shots they replace, so the hard closeout lowers the offense's EPV by <b>0.08 points</b> [0.03, 0.13]. This pair was picked from those 128 to show the pattern; it is an example, not the evidence.</p>
+  </div>
+  <div class="play" id="play-pair-slow"></div>
+  <div class="play" id="play-pair-hard"></div>
+
+  <!-- F1 -->
+  <h2 id="f1">1. Switches don't give up worse looks, they lower finishing</h2>
+  <div class="col">
+    <p><span class="pill ok">Strong</span> Across the season the same handler makes <b>6.6 percentage points fewer</b> of his shots against a switch than against over [−10.0, −3.5], and <b>4.9 fewer</b> at his own two- and three-point rates. In the 10 tracked games, shot quality after a switch is the same (41.1% vs 41.9%), so the looks aren't worse. The finishing is. The cause is unclear: a bigger contester explains little of it.</p>
+  </div>
+  <div class="play" id="play-switch-miss"></div>
+
+  <!-- F2 -->
+  <h2 id="f2">2. Switches invite mismatch hunting, with no evidence it pays</h2>
+  <div class="col">
+    <p><span class="pill ok">Strong</span> After a switch, <b>29%</b> of picks lead to a post-up or isolation later in the chance, against <b>11%</b> after over (+16.3 points after weighting for team, spot, clock and roles; shuffle test p = 0.0005; holds in every split of the games). About half go straight at the mismatch. Those chances are worth no more (1.07 vs 1.09 points).</p>
+  </div>
+  <div class="play" id="play-hunt"></div>
+
+  <!-- F3 -->
+  <h2 id="f3">3. The alternative: attack the switch right away</h2>
+  <div class="col">
+    <p><span class="pill mix">Lead</span> Switched picks that end in a shot, foul or turnover within 3 seconds were worth 1.13 points, against 1.08 for hunting the mismatch (intervals overlap). Attacking straight away did at least as well as slowing down to hunt.</p>
+  </div>
+  <div class="play" id="play-attack"></div>
+
+  <!-- F4 -->
+  <h2 id="f4">4. Closeouts: be within 9 feet when the ball arrives</h2>
+  <div class="col">
+    <p><span class="pill ok">Strong</span> Each extra foot between the defender and the shooter at the catch is worth <b>+4.1 points per 100 closeouts</b> to the offense, and the break-even is <b>9.0 ft</b> (8.9–9.1 ft when any game is left out). Speed is the second lever. At the same distance, a hard approach cuts shots from 60% to 37% and raises drives from 13% to 29%. Drives are worth less, so a hard closeout lowers the offense's EPV by <b>0.08 points</b>, about 2 feet's worth. A drifting defender has to be within about 7.5 ft. The dashed ring on the boards marks 9 ft around the catcher.</p>
+  </div>
+  <div class="play" id="play-late-closeout"></div>
+  <div class="play" id="play-tight-closeout"></div>
+
+  <!-- F5 -->
+  <h2 id="f5">5. Going under trades rim attempts for threes</h2>
+  <div class="col">
+    <p><span class="pill ok">Strong</span> Under gives up 5.0 points more three-point share and 3.6 fewer rim attempts than over. Across the season, the same handler scores 0.074 more points per pick against under. The handler's defender ducks under the screen and leaves room for the pull-up.</p>
+  </div>
+  <div class="play" id="play-under-three"></div>
+
+  <div class="callout col">
+    <b>How to read the numbers.</b> EPV is the model's expected points for the possession from that moment, scored on games the model never saw. Shot quality is SkillCorner's make probability for the look, which ignores who shoots. Each play is one example chosen to show a pattern measured over all 10 games and, where noted, the 293-game season. A single play doesn't prove the pattern.
+  </div>
+  <p class="muted">Data: SkillCorner Liga ACB 2025–26 open data (10 tracked games with events; 293-game season aggregates). Full methods and checks: Survival EPV, coverage edition report.</p>
+</div>
